@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kết quả bài làm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="text-align:center; margin-top:50px;">
+  <h2 id="result"></h2>
+  <p id="wrong"></p>
+  <button onclick="window.location.href='index.html'">⬅️ Quay lại chọn bài</button>
+
+  <script>
+    const correct = localStorage.getItem("correct");
+    const total = localStorage.getItem("total");
+    const wrong = JSON.parse(localStorage.getItem("wrong"));
+
+    document.getElementById("result").innerHTML = `Kết quả: ${correct}/${total} câu đúng 🎯`;
+    if (wrong.length > 0) {
+      document.getElementById("wrong").innerHTML = `Câu sai: <span style="color:red;">${wrong.join(", ")}</span>`;
+    } else {
+      document.getElementById("wrong").innerHTML = `<span style="color:green;">Tất cả đều đúng! 💚</span>`;
+    }
+  </script>
+</body>
+</html>
